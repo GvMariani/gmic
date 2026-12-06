@@ -9,7 +9,7 @@
 %define cdevelname %mklibname -d cgmic
 
 Name:		gmic
-Version:	4.1.0
+Version:	4.1.1
 Release:	%{?snapshot:0.%{snapshot}.}1
 Group:		Graphics
 # CeCILL version 2.0
@@ -19,10 +19,17 @@ Url:		https://gmic.eu
 Source0:	https://gmic.eu/files/source/gmic_%{version}.tar.gz
 Source1:	https://github.com/c-koi/zart/archive/master/zart-20231207.tar.gz
 Source2:	https://github.com/GreycLab/gmic-community/archive/3302d496707fb62682963b504fce8cfae68ea896.tar.gz#/gmic-community-20261202.tar.gz
-Source3:	https://github.com/dtschump/CImg/archive/%{?snapshot:refs/heads/master.tar.gz#/cimg-%{snapshot}}%{!?snapshot:v.%{version}/CImg-v.%{version}}.tar.gz
-# 4.1.0 compiles gmic_stdlib_community.h, not gmic_stdlib.h.
-# The unversioned header URL drifts, so pin the 4.1.0 release file.
-Source5:	https://gmic.eu/gmic_stdlib_community410.h#/gmic_stdlib_community.h
+# Tag v.4.1.1 of CImg still defines cimg_version 410. gmic 4.1.1 requires 411,
+# which is commit b57ce823 (the copy already shipped in the gmic tarball).
+%define cimg_commit b57ce82360e8305641b06cc9e1dc1ba7239f6ca5
+%if 0%{?snapshot}
+Source3:	https://github.com/GreycLab/CImg/archive/refs/heads/master.tar.gz#/cimg-%{snapshot}.tar.gz
+%else
+Source3:	https://github.com/GreycLab/CImg/archive/%{cimg_commit}/CImg-%{cimg_commit}.tar.gz
+%endif
+# 4.1.1 compiles gmic_stdlib_community.h, not gmic_stdlib.h.
+# Pin the header shipped in this release. The copy on gmic.eu is regenerated.
+Source5:	gmic_stdlib_community.h
 Source100:	%{name}.rpmlintrc
 Patch0:		gmic-qt-linkage.patch
 Patch1:		gmic-opencv5.patch

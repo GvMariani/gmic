@@ -1,6 +1,6 @@
 sources:
   zart-20231207.tar.gz: ba8b4df5a75420dbd4c06cb3c12710ad1a093b3f
-  gmic_4.1.0.tar.gz: 1e2b65c8a17eaed8711be0614f3bcbd3083cc6c8
-  CImg-v.4.1.0.tar.gz: 262414b9be929ad78462105700c2729fe386ddd7
-  gmic_stdlib_community.h: b46dda01e114aa88682016618faccd2dbb778e7f
   gmic-community-20261202.tar.gz: 6ec383a45b27741e8260c50ff275c29a5228823e
+  gmic_4.1.1.tar.gz: 4b28d4d1706ec9be587bde2d5aa58e11687ea8b8
+  CImg-b57ce82360e8305641b06cc9e1dc1ba7239f6ca5.tar.gz: 0b495b70709172ddc3c543dd20208289f9de3fe6
+  gmic_stdlib_community.h: d42526664a5794e615f210c54818f39a5d915cfe
